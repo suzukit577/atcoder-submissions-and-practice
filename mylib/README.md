@@ -1,20 +1,22 @@
 # My Library
 
-競技プログラミングで再利用するPythonコードの原本。
+[日本語](README.ja.md)
 
-各モジュールは単体でコピーできる形を基本とし、入力条件、返り値、計算量をdocstringに記載。動作確認は`tests/library_tests/`に集約。
+Edit the reusable Python code for competitive programming here.
 
-## VS Code Snippets
+Where possible, keep each module usable on its own. Document input conditions, return values and complexity in its docstring. Keep tests in `tests/library_tests/`.
 
-VS Code用スニペットは`mylib/snippets.toml`を設定として、各Pythonファイルから自動生成。
+## VS Code snippets
+
+Generate the snippets from the Python files using the settings in `mylib/snippets.toml`.
 
 ```bash
 uv run python scripts/generate_vscode_snippets.py
 ```
 
-生成先は`snippets/atcoder.code-snippets`。生成ファイルは直接編集せず、修正は`mylib/`のPythonファイルへ反映。
+The generator writes `snippets/atcoder.code-snippets`. Make code changes in the Python files under `mylib/` and regenerate the output. Do not edit the generated file directly.
 
-## Test
+## Tests
 
 ```bash
 uv run python -m unittest discover -s tests
