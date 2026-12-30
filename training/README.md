@@ -1,5 +1,7 @@
 # Training
 
-問題集や学習コースに沿って解いた練習コード。
+[日本語](README.ja.md)
 
-ディレクトリは問題集・学習コース単位で管理し、テーマ別の分類は必要になった時点で追加。ファイル名の接尾辞は`algorithm/`と同じ規則を使用。
+These files record my practice with problem sets and courses.
+
+Organize directories by problem set or course. Add topic groups when needed. Use the [file suffixes for algorithm contests](../algorithm/README.md#file-names).

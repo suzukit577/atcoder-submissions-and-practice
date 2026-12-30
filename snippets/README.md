@@ -1,9 +1,11 @@
 # VS Code Snippets
 
-`atcoder.code-snippets`は`mylib/`のPythonファイルから生成したVS Code用スニペット。
+[日本語](README.ja.md)
+
+Generate `atcoder.code-snippets` from the Python files under `mylib/`.
 
 ```bash
 uv run python scripts/generate_vscode_snippets.py
 ```
 
-生成ファイルを直接編集せず、コード本体は`mylib/`、スニペット名やprefixは`mylib/snippets.toml`で管理。
+Edit the code in `mylib/` and the snippet names and prefixes in `mylib/snippets.toml`. Regenerate the file after edits. Do not edit the output directly.

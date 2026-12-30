@@ -1,12 +1,14 @@
 # AtCoder Heuristic Contest
 
-コンテストごとに`ahcxxx/`を作成し、提出コードと実験記録を保存。
+[日本語](README.ja.md)
 
-各コンテストの`README.md`には、少なくとも次の内容を記録。
+Keep submissions and experiment records in a separate `ahcxxx/` directory for each contest.
 
-- 問題URL
-- ベースラインの方針とスコア
-- 試した改善とスコアの変化
-- 最終提出の方針
+Include at least the following in its `README.md`.
 
-問題文、画像、公式解説、第三者解説は転載せず、自分の実験記録だけを保存。
+- Problem URL
+- Baseline approach and score
+- Changes tried and their effect on the score
+- Approach used for the final submission
+
+Save only your own experiment notes. Do not republish problem statements, images or official or third-party editorials.

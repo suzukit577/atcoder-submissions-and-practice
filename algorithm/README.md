@@ -1,13 +1,15 @@
 # Algorithm Contests
 
-AtCoderのアルゴリズム系コンテストで作成したコード。
+[日本語](README.ja.md)
 
-## File Names
+This directory contains code I wrote for AtCoder algorithm contests.
 
-- `<problem>.py`: 自分の提出コード、または最初に保存した自作解法
-- `<problem>_alternative.py`: 自分で書いた別解
-- `<problem>_reimplementation.py`: 解説を理解した後、コード表現をコピーせず独立して書いた実装
+## File names
 
-同じ種類が複数ある場合は、末尾に`_1`、`_2`を付加。1ファイルにつき1つの実行可能な解法を基本とする。
+- `<problem>.py` holds my submission or the first solution I saved.
+- `<problem>_alternative.py` holds another solution I wrote.
+- `<problem>_reimplementation.py` holds an implementation I wrote independently after understanding an editorial, without copying its code.
 
-公式解説や第三者解説は参照URLだけを記録し、本文、画像、サンプルコード、写経、言語翻訳は収録しない。
+Use suffixes such as `_1` and `_2` for multiple files of one kind. Normally each file contains one runnable solution.
+
+Keep only URLs for official and third-party editorials. Exclude their text, images, sample code, transcriptions and translations into other languages.

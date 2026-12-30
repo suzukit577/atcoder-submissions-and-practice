@@ -1,18 +1,20 @@
-# Heuristic
+# Heuristic Contests
 
-AtCoder Heuristic Contestの提出コードと実験記録のためのディレクトリ。
+[日本語](README.ja.md)
 
-## Structure
+This directory is for my AtCoder Heuristic Contest submissions and experiment records.
+
+## Layout
 
 ```text
 ahc/
   ahcxxx/
-    main.py      提出コード
-    README.md    方針、スコア、試行内容
-    tools/       ローカルテスタや補助スクリプト
-    in/          生成した入力
-    out/         実行結果
-    logs/        スコアや実行ログ
+    main.py      Submission
+    README.md    Approach, score and experiments
+    tools/       Local tester and helper scripts
+    in/          Generated inputs
+    out/         Run results
+    logs/        Scores and execution logs
 ```
 
-`in/`、`out/`、`logs/`、ビルド時の`target/`はGit管理外。
+Keep `in/`, `out/`, `logs/` and the build directory `target/` out of Git.
