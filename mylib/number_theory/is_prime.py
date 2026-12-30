@@ -1,10 +1,10 @@
-"""素数判定。"""
+"""Primality testing."""
 
 
 def is_prime(value: int) -> bool:
-    """valueが素数ならTrueを返す。
+    """Return True if value is prime.
 
-    計算量はO(sqrt(value))。
+    Time complexity is O(sqrt(value)).
     """
     if value < 2:
         return False

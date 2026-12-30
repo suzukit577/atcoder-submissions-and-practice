@@ -1,1 +1,1 @@
-"""列に対する処理。"""
+"""Sequence operations."""

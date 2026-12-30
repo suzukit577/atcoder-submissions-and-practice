@@ -1,4 +1,4 @@
-"""Kruskal法。"""
+"""Kruskal's algorithm."""
 
 from collections.abc import Sequence
 
@@ -7,9 +7,9 @@ def kruskal(
     vertex_count: int,
     edges: Sequence[tuple[int, int, int]],
 ) -> tuple[int, list[tuple[int, int, int]]]:
-    """最小全域森の重みと採用辺を返す。
+    """Return the weight and selected edges of a minimum spanning forest.
 
-    辺は(u, v, weight)で指定。計算量はO(E log E)。
+    Specify edges as (u, v, weight). Time complexity is O(E log E).
     """
     if vertex_count < 0:
         raise ValueError("vertex_count must be non-negative")

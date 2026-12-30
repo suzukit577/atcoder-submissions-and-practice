@@ -1,10 +1,10 @@
-"""拡張ユークリッドの互除法と乗法逆元。"""
+"""Extended Euclidean algorithm and modular inverse."""
 
 
 def extended_gcd(a: int, b: int) -> tuple[int, int, int]:
-    """gcd(a, b)とax + by = gcd(a, b)を満たすx, yを返す。
+    """Return gcd(a, b) and coefficients x and y satisfying ax + by = gcd(a, b).
 
-    計算量はO(log(min(abs(a), abs(b))))。
+    Time complexity is O(log(min(abs(a), abs(b)))).
     """
     if b == 0:
         gcd = abs(a)
@@ -14,9 +14,9 @@ def extended_gcd(a: int, b: int) -> tuple[int, int, int]:
 
 
 def mod_inverse(value: int, modulus: int) -> int:
-    """modulusを法とするvalueの乗法逆元を返す。
+    """Return the multiplicative inverse of value modulo modulus.
 
-    逆元が存在しない場合はValueError。計算量はO(log(modulus))。
+    Raise ValueError if the inverse does not exist. Time complexity is O(log(modulus)).
     """
     if modulus <= 1:
         raise ValueError("modulus must be greater than 1")

@@ -1,1 +1,1 @@
-"""mylibのテスト。"""
+"""Tests for mylib."""

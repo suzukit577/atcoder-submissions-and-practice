@@ -1,1 +1,1 @@
-"""リポジトリ整備用スクリプト。"""
+"""Repository maintenance scripts."""

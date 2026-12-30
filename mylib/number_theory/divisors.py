@@ -1,10 +1,10 @@
-"""約数列挙。"""
+"""Divisor enumeration."""
 
 
 def divisors(value: int) -> list[int]:
-    """正整数valueの約数を昇順で返す。
+    """Return the divisors of positive integer value in ascending order.
 
-    計算量はO(sqrt(value))。
+    Time complexity is O(sqrt(value)).
     """
     if value < 1:
         raise ValueError("value must be positive")

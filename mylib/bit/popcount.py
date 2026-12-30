@@ -1,10 +1,10 @@
-"""立っているビットの個数を数える。"""
+"""Count set bits."""
 
 
 def popcount(value: int) -> int:
-    """非負整数の1ビットの個数を返す。
+    """Return the number of set bits in a nonnegative integer.
 
-    計算量は整数のビット長をBとしてO(B)。
+    Time complexity is O(B) for an integer of bit length B.
     """
     if value < 0:
         raise ValueError("value must be non-negative")

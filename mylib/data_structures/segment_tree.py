@@ -7,7 +7,7 @@ T = TypeVar("T")
 
 
 class SegmentTree(Generic[T]):
-    """モノイドに対する一点更新・区間積を管理するデータ構造。"""
+    """Point updates and range products over a monoid."""
 
     def __init__(
         self,
@@ -30,7 +30,7 @@ class SegmentTree(Generic[T]):
         return self._length
 
     def set(self, index: int, value: T) -> None:
-        """indexの値をvalueへ更新する。計算量はO(log N)。"""
+        """Set the element at index to value in O(log N) time."""
         self._validate_index(index)
         index += self._size
         self._data[index] = value
@@ -39,12 +39,12 @@ class SegmentTree(Generic[T]):
             self._update(index)
 
     def get(self, index: int) -> T:
-        """indexの値を返す。計算量はO(1)。"""
+        """Return the element at index in O(1) time."""
         self._validate_index(index)
         return self._data[self._size + index]
 
     def prod(self, left: int, right: int) -> T:
-        """半開区間[left, right)の積を返す。計算量はO(log N)。"""
+        """Return the product over the half-open interval [left, right) in O(log N) time."""
         if not 0 <= left <= right <= self._length:
             raise IndexError("invalid range")
         left += self._size
@@ -63,7 +63,7 @@ class SegmentTree(Generic[T]):
         return self._operator(left_result, right_result)
 
     def all_prod(self) -> T:
-        """全要素の積を返す。計算量はO(1)。"""
+        """Return the product of all elements in O(1) time."""
         return self._data[1]
 
     def _update(self, index: int) -> None:

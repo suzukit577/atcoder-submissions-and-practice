@@ -1,4 +1,4 @@
-"""Bellman-Ford法。"""
+"""Bellman-Ford algorithm."""
 
 from collections.abc import Sequence
 
@@ -9,9 +9,9 @@ def bellman_ford(
     start: int,
     infinity: int = 10**30,
 ) -> tuple[list[int], bool]:
-    """最短距離と、到達可能な負閉路が存在するかを返す。
+    """Return shortest distances and whether a negative cycle is reachable.
 
-    有向辺は(from, to, weight)で指定。計算量はO(VE)。
+    Specify directed edges as (from, to, weight). Time complexity is O(VE).
     """
     if vertex_count < 0:
         raise ValueError("vertex_count must be non-negative")

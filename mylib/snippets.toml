@@ -2,13 +2,13 @@
 name = "Popcount"
 prefix = "popcount"
 path = "bit/popcount.py"
-description = "立っているビットの個数"
+description = "Count set bits"
 
 [[snippet]]
 name = "Count numbers with i-th bit set"
 prefix = "count_numbers_with_i_th_bit_set"
 path = "bit/count_set_bits.py"
-description = "指定したビットが立つ整数の個数"
+description = "Count integers with a specified bit set"
 
 [[snippet]]
 name = "Union-Find"
@@ -20,100 +20,100 @@ description = "Union-Find"
 name = "Segment Tree"
 prefix = "SegmentTree"
 path = "data_structures/segment_tree.py"
-description = "一点更新と区間積"
+description = "Point updates and range products"
 
 [[snippet]]
 name = "Breadth-first search"
 prefix = "bfs_distances"
 path = "graph/bfs.py"
-description = "無重みグラフの最短距離"
+description = "Shortest distances in an unweighted graph"
 
 [[snippet]]
 name = "Depth-first search"
 prefix = "dfs_order"
 path = "graph/dfs.py"
-description = "深さ優先探索順"
+description = "Depth-first traversal order"
 
 [[snippet]]
 name = "Dijkstra"
 prefix = "Dijkstra"
 path = "graph/dijkstra.py"
-description = "非負重み付きグラフの単一始点最短経路"
+description = "Single-source shortest paths with nonnegative edge weights"
 
 [[snippet]]
 name = "Bellman-Ford"
 prefix = "bellman_ford"
 path = "graph/bellman_ford.py"
-description = "負辺を含むグラフの単一始点最短経路"
+description = "Single-source shortest paths with negative edges"
 
 [[snippet]]
 name = "Floyd-Warshall"
 prefix = "Floyd_Warshall"
 path = "graph/floyd_warshall.py"
-description = "全頂点対最短経路"
+description = "All-pairs shortest paths"
 
 [[snippet]]
 name = "Kruskal"
 prefix = "kruskal"
 path = "graph/kruskal.py"
-description = "最小全域森"
+description = "Minimum spanning forest"
 
 [[snippet]]
 name = "Rotate matrix"
 prefix = "rotate_matrix"
 path = "matrix/rotate.py"
-description = "行列を時計回りに90度回転"
+description = "Rotate a matrix 90 degrees clockwise"
 
 [[snippet]]
 name = "3D cumulative sum"
 prefix = ["build_cumulative_sum_3d", "query_cumulative_sum_3d"]
 path = "matrix/cumulative_sum_3d.py"
-description = "3次元累積和の構築と区間和"
+description = "Three-dimensional prefix sums and range sums"
 
 [[snippet]]
 name = "Divisors"
 prefix = "make_divisors"
 path = "number_theory/divisors.py"
-description = "約数列挙"
+description = "Enumerate divisors"
 
 [[snippet]]
 name = "Prime factorization"
 prefix = "prime_factorization"
 path = "number_theory/prime_factorization.py"
-description = "素因数分解"
+description = "Prime factorization"
 
 [[snippet]]
 name = "Primality test"
 prefix = "isprime"
 path = "number_theory/is_prime.py"
-description = "素数判定"
+description = "Primality test"
 
 [[snippet]]
 name = "Sieve of Eratosthenes"
 prefix = "Eratosthenes"
 path = "number_theory/sieve.py"
-description = "エラトステネスの篩"
+description = "Sieve of Eratosthenes"
 
 [[snippet]]
 name = "Modular inverse"
 prefix = "mod_inverse_via_extended_Euclidean"
 path = "number_theory/mod_inverse.py"
-description = "拡張ユークリッドの互除法による乗法逆元"
+description = "Modular inverse via the extended Euclidean algorithm"
 
 [[snippet]]
 name = "Run-length encoding"
 prefix = "run_length_encode"
 path = "sequence/run_length_encode.py"
-description = "ランレングス圧縮"
+description = "Run-length encoding"
 
 [[snippet]]
 name = "Coordinate compression"
 prefix = "coordinate_compression"
 path = "sequence/coordinate_compression.py"
-description = "座標圧縮"
+description = "Coordinate compression"
 
 [[snippet]]
 name = "Keys from value"
 prefix = "get_keys_from_value"
 path = "utils/keys_from_value.py"
-description = "辞書の値からキーを取得"
+description = "Find dictionary keys by value"

@@ -3,23 +3,23 @@
     "prefix": "popcount",
     "body": [
       "def popcount(value: int) -> int:",
-      "    \"\"\"非負整数の1ビットの個数を返す。",
+      "    \"\"\"Return the number of set bits in a nonnegative integer.",
       "",
-      "    計算量は整数のビット長をBとしてO(B)。",
+      "    Time complexity is O(B) for an integer of bit length B.",
       "    \"\"\"",
       "    if value < 0:",
       "        raise ValueError(\"value must be non-negative\")",
       "    return value.bit_count()"
     ],
-    "description": "立っているビットの個数"
+    "description": "Count set bits"
   },
   "Count numbers with i-th bit set": {
     "prefix": "count_numbers_with_i_th_bit_set",
     "body": [
       "def count_numbers_with_i_th_bit_set(bit: int, upper: int) -> int:",
-      "    \"\"\"0以上upper以下でbit番目が1となる整数の個数を返す。",
+      "    \"\"\"Return the count of integers from 0 through upper with the given bit set.",
       "",
-      "    bitは0-indexed。計算量はO(1)。",
+      "    Bit positions are zero-based. Time complexity is O(1).",
       "    \"\"\"",
       "    if bit < 0:",
       "        raise ValueError(\"bit must be non-negative\")",
@@ -31,15 +31,15 @@
       "    full_cycles, remainder = divmod(upper + 1, cycle)",
       "    return full_cycles * bit_value + max(0, remainder - bit_value)"
     ],
-    "description": "指定したビットが立つ整数の個数"
+    "description": "Count integers with a specified bit set"
   },
   "Union-Find": {
     "prefix": "UnionFind",
     "body": [
       "class UnionFind:",
-      "    \"\"\"素集合データ構造。",
+      "    \"\"\"Disjoint sets.",
       "",
-      "    経路圧縮とunion by sizeにより、各操作の償却計算量はO(alpha(N))。",
+      "    Path compression and union by size give O(alpha(N)) amortized time per operation.",
       "    \"\"\"",
       "",
       "    def __init__(self, size: int) -> None:",
@@ -51,7 +51,7 @@
       "        return len(self._parent_or_size)",
       "",
       "    def leader(self, node: int) -> int:",
-      "        \"\"\"nodeが属する集合の代表元を返す。\"\"\"",
+      "        \"\"\"Return the representative of the set containing node.\"\"\"",
       "        self._validate(node)",
       "        parent = self._parent_or_size[node]",
       "        if parent < 0:",
@@ -60,7 +60,7 @@
       "        return self._parent_or_size[node]",
       "",
       "    def merge(self, left: int, right: int) -> int:",
-      "        \"\"\"leftとrightの集合を併合し、併合後の代表元を返す。\"\"\"",
+      "        \"\"\"Merge the sets containing left and right and return their new representative.\"\"\"",
       "        left_leader = self.leader(left)",
       "        right_leader = self.leader(right)",
       "        if left_leader == right_leader:",
@@ -73,15 +73,15 @@
       "        return left_leader",
       "",
       "    def same(self, left: int, right: int) -> bool:",
-      "        \"\"\"leftとrightが同じ集合に属するか返す。\"\"\"",
+      "        \"\"\"Return whether left and right belong to the same set.\"\"\"",
       "        return self.leader(left) == self.leader(right)",
       "",
       "    def size(self, node: int) -> int:",
-      "        \"\"\"nodeが属する集合の要素数を返す。\"\"\"",
+      "        \"\"\"Return the size of the set containing node.\"\"\"",
       "        return -self._parent_or_size[self.leader(node)]",
       "",
       "    def groups(self) -> list[list[int]]:",
-      "        \"\"\"すべての集合を代表元の昇順で返す。\"\"\"",
+      "        \"\"\"Return all sets in ascending order of their representatives.\"\"\"",
       "        result: dict[int, list[int]] = {}",
       "        for node in range(len(self)):",
       "            result.setdefault(self.leader(node), []).append(node)",
@@ -103,7 +103,7 @@
       "",
       "",
       "class SegmentTree(Generic[T]):",
-      "    \"\"\"モノイドに対する一点更新・区間積を管理するデータ構造。\"\"\"",
+      "    \"\"\"Point updates and range products over a monoid.\"\"\"",
       "",
       "    def __init__(",
       "        self,",
@@ -126,7 +126,7 @@
       "        return self._length",
       "",
       "    def set(self, index: int, value: T) -> None:",
-      "        \"\"\"indexの値をvalueへ更新する。計算量はO(log N)。\"\"\"",
+      "        \"\"\"Set the element at index to value in O(log N) time.\"\"\"",
       "        self._validate_index(index)",
       "        index += self._size",
       "        self._data[index] = value",
@@ -135,12 +135,12 @@
       "            self._update(index)",
       "",
       "    def get(self, index: int) -> T:",
-      "        \"\"\"indexの値を返す。計算量はO(1)。\"\"\"",
+      "        \"\"\"Return the element at index in O(1) time.\"\"\"",
       "        self._validate_index(index)",
       "        return self._data[self._size + index]",
       "",
       "    def prod(self, left: int, right: int) -> T:",
-      "        \"\"\"半開区間[left, right)の積を返す。計算量はO(log N)。\"\"\"",
+      "        \"\"\"Return the product over the half-open interval [left, right) in O(log N) time.\"\"\"",
       "        if not 0 <= left <= right <= self._length:",
       "            raise IndexError(\"invalid range\")",
       "        left += self._size",
@@ -159,7 +159,7 @@
       "        return self._operator(left_result, right_result)",
       "",
       "    def all_prod(self) -> T:",
-      "        \"\"\"全要素の積を返す。計算量はO(1)。\"\"\"",
+      "        \"\"\"Return the product of all elements in O(1) time.\"\"\"",
       "        return self._data[1]",
       "",
       "    def _update(self, index: int) -> None:",
@@ -171,7 +171,7 @@
       "        if not 0 <= index < self._length:",
       "            raise IndexError(\"index is out of range\")"
     ],
-    "description": "一点更新と区間積"
+    "description": "Point updates and range products"
   },
   "Breadth-first search": {
     "prefix": "bfs_distances",
@@ -181,9 +181,9 @@
       "",
       "",
       "def bfs_distances(graph: Sequence[Sequence[int]], start: int) -> list[int]:",
-      "    \"\"\"無重みグラフでstartからの最短距離を返す。",
+      "    \"\"\"Return shortest distances from start in an unweighted graph.",
       "",
-      "    到達不能な頂点の距離は-1。計算量はO(V + E)。",
+      "    Unreachable vertices have distance -1. Time complexity is O(V + E).",
       "    \"\"\"",
       "    if not 0 <= start < len(graph):",
       "        raise IndexError(\"start is out of range\")",
@@ -200,7 +200,7 @@
       "            queue.append(neighbor)",
       "    return distances"
     ],
-    "description": "無重みグラフの最短距離"
+    "description": "Shortest distances in an unweighted graph"
   },
   "Depth-first search": {
     "prefix": "dfs_order",
@@ -209,9 +209,9 @@
       "",
       "",
       "def dfs_order(graph: Sequence[Sequence[int]], start: int) -> list[int]:",
-      "    \"\"\"startから到達可能な頂点を深さ優先順で返す。",
+      "    \"\"\"Return the vertices reachable from start in depth-first order.",
       "",
-      "    隣接リストに記載された順序を優先。計算量はO(V + E)。",
+      "    Follow adjacency list order. Time complexity is O(V + E).",
       "    \"\"\"",
       "    if not 0 <= start < len(graph):",
       "        raise IndexError(\"start is out of range\")",
@@ -230,7 +230,7 @@
       "                stack.append(neighbor)",
       "    return order"
     ],
-    "description": "深さ優先探索順"
+    "description": "Depth-first traversal order"
   },
   "Dijkstra": {
     "prefix": "Dijkstra",
@@ -244,9 +244,9 @@
       "    start: int,",
       "    infinity: int = 10**30,",
       ") -> list[int]:",
-      "    \"\"\"非負重み付きグラフでstartからの最短距離を返す。",
+      "    \"\"\"Return shortest distances from start in a graph with nonnegative weights.",
       "",
-      "    到達不能な頂点の距離はinfinity。計算量はO((V + E) log V)。",
+      "    Unreachable vertices have distance infinity. Time complexity is O((V + E) log V).",
       "    \"\"\"",
       "    if not 0 <= start < len(graph):",
       "        raise IndexError(\"start is out of range\")",
@@ -268,7 +268,7 @@
       "            heappush(queue, (candidate, neighbor))",
       "    return distances"
     ],
-    "description": "非負重み付きグラフの単一始点最短経路"
+    "description": "Single-source shortest paths with nonnegative edge weights"
   },
   "Bellman-Ford": {
     "prefix": "bellman_ford",
@@ -282,9 +282,9 @@
       "    start: int,",
       "    infinity: int = 10**30,",
       ") -> tuple[list[int], bool]:",
-      "    \"\"\"最短距離と、到達可能な負閉路が存在するかを返す。",
+      "    \"\"\"Return shortest distances and whether a negative cycle is reachable.",
       "",
-      "    有向辺は(from, to, weight)で指定。計算量はO(VE)。",
+      "    Specify directed edges as (from, to, weight). Time complexity is O(VE).",
       "    \"\"\"",
       "    if vertex_count < 0:",
       "        raise ValueError(\"vertex_count must be non-negative\")",
@@ -309,7 +309,7 @@
       "            break",
       "    return distances, False"
     ],
-    "description": "負辺を含むグラフの単一始点最短経路"
+    "description": "Single-source shortest paths with negative edges"
   },
   "Floyd-Warshall": {
     "prefix": "Floyd_Warshall",
@@ -318,9 +318,9 @@
       "",
       "",
       "def floyd_warshall(distances: Sequence[Sequence[int]]) -> list[list[int]]:",
-      "    \"\"\"全頂点対の最短距離を新しい行列として返す。",
+      "    \"\"\"Return a new matrix of shortest distances between all pairs of vertices.",
       "",
-      "    入力行列は変更しない。頂点数をVとして計算量はO(V^3)。",
+      "    Leave the input matrix unchanged. Time complexity is O(V^3) for V vertices.",
       "    \"\"\"",
       "    vertex_count = len(distances)",
       "    if any(len(row) != vertex_count for row in distances):",
@@ -336,7 +336,7 @@
       "                )",
       "    return result"
     ],
-    "description": "全頂点対最短経路"
+    "description": "All-pairs shortest paths"
   },
   "Kruskal": {
     "prefix": "kruskal",
@@ -348,9 +348,9 @@
       "    vertex_count: int,",
       "    edges: Sequence[tuple[int, int, int]],",
       ") -> tuple[int, list[tuple[int, int, int]]]:",
-      "    \"\"\"最小全域森の重みと採用辺を返す。",
+      "    \"\"\"Return the weight and selected edges of a minimum spanning forest.",
       "",
-      "    辺は(u, v, weight)で指定。計算量はO(E log E)。",
+      "    Specify edges as (u, v, weight). Time complexity is O(E log E).",
       "    \"\"\"",
       "    if vertex_count < 0:",
       "        raise ValueError(\"vertex_count must be non-negative\")",
@@ -378,7 +378,7 @@
       "        selected.append((left, right, weight))",
       "    return total_weight, selected"
     ],
-    "description": "最小全域森"
+    "description": "Minimum spanning forest"
   },
   "Rotate matrix": {
     "prefix": "rotate_matrix",
@@ -390,9 +390,9 @@
       "",
       "",
       "def rotate_matrix_clockwise(matrix: Sequence[Sequence[T]]) -> list[list[T]]:",
-      "    \"\"\"長方形行列を時計回りに90度回転した新しい行列を返す。",
+      "    \"\"\"Return a new rectangular matrix rotated 90 degrees clockwise.",
       "",
-      "    要素数をNとして計算量と空間計算量はO(N)。",
+      "    Time and space complexity are O(N) for N elements.",
       "    \"\"\"",
       "    if not matrix:",
       "        return []",
@@ -401,7 +401,7 @@
       "        raise ValueError(\"matrix must be rectangular\")",
       "    return [list(row) for row in zip(*matrix[::-1])]"
     ],
-    "description": "行列を時計回りに90度回転"
+    "description": "Rotate a matrix 90 degrees clockwise"
   },
   "3D cumulative sum": {
     "prefix": [
@@ -415,9 +415,9 @@
       "def build_cumulative_sum_3d(",
       "    values: Sequence[Sequence[Sequence[int]]],",
       ") -> list[list[list[int]]]:",
-      "    \"\"\"3次元配列の累積和を構築する。",
+      "    \"\"\"Build prefix sums for a three-dimensional array.",
       "",
-      "    要素数をNとして計算量と空間計算量はO(N)。",
+      "    Time and space complexity are O(N) for N elements.",
       "    \"\"\"",
       "    x_size = len(values)",
       "    y_size = len(values[0]) if x_size else 0",
@@ -455,7 +455,7 @@
       "    z1: int,",
       "    z2: int,",
       ") -> int:",
-      "    \"\"\"半開直方体[x1,x2)×[y1,y2)×[z1,z2)の総和を返す。\"\"\"",
+      "    \"\"\"Return the sum over the half-open box [x1,x2) × [y1,y2) × [z1,z2).\"\"\"",
       "    x_size = len(cumulative) - 1",
       "    y_size = len(cumulative[0]) - 1",
       "    z_size = len(cumulative[0][0]) - 1",
@@ -477,15 +477,15 @@
       "        - cumulative[x1][y1][z1]",
       "    )"
     ],
-    "description": "3次元累積和の構築と区間和"
+    "description": "Three-dimensional prefix sums and range sums"
   },
   "Divisors": {
     "prefix": "make_divisors",
     "body": [
       "def divisors(value: int) -> list[int]:",
-      "    \"\"\"正整数valueの約数を昇順で返す。",
+      "    \"\"\"Return the divisors of positive integer value in ascending order.",
       "",
-      "    計算量はO(sqrt(value))。",
+      "    Time complexity is O(sqrt(value)).",
       "    \"\"\"",
       "    if value < 1:",
       "        raise ValueError(\"value must be positive\")",
@@ -501,15 +501,15 @@
       "        divisor += 1",
       "    return lower + upper[::-1]"
     ],
-    "description": "約数列挙"
+    "description": "Enumerate divisors"
   },
   "Prime factorization": {
     "prefix": "prime_factorization",
     "body": [
       "def prime_factorization(value: int) -> list[tuple[int, int]]:",
-      "    \"\"\"正整数valueを(素因数, 指数)のリストへ分解する。",
+      "    \"\"\"Return the factorization of positive integer value as (prime, exponent) pairs.",
       "",
-      "    valueが1の場合は空リスト。計算量はO(sqrt(value))。",
+      "    Return an empty list for 1. Time complexity is O(sqrt(value)).",
       "    \"\"\"",
       "    if value < 1:",
       "        raise ValueError(\"value must be positive\")",
@@ -531,15 +531,15 @@
       "        factors.append((remaining, 1))",
       "    return factors"
     ],
-    "description": "素因数分解"
+    "description": "Prime factorization"
   },
   "Primality test": {
     "prefix": "isprime",
     "body": [
       "def is_prime(value: int) -> bool:",
-      "    \"\"\"valueが素数ならTrueを返す。",
+      "    \"\"\"Return True if value is prime.",
       "",
-      "    計算量はO(sqrt(value))。",
+      "    Time complexity is O(sqrt(value)).",
       "    \"\"\"",
       "    if value < 2:",
       "        return False",
@@ -553,15 +553,15 @@
       "        divisor += 2",
       "    return True"
     ],
-    "description": "素数判定"
+    "description": "Primality test"
   },
   "Sieve of Eratosthenes": {
     "prefix": "Eratosthenes",
     "body": [
       "def sieve(upper: int) -> list[bool]:",
-      "    \"\"\"0以上upper以下について素数判定表を返す。",
+      "    \"\"\"Return a primality table for integers from 0 through upper.",
       "",
-      "    計算量はO(upper log log upper)、空間計算量はO(upper)。",
+      "    Time complexity is O(upper log log upper) and space complexity is O(upper).",
       "    \"\"\"",
       "    if upper < 0:",
       "        raise ValueError(\"upper must be non-negative\")",
@@ -580,15 +580,15 @@
       "        prime += 1",
       "    return is_prime"
     ],
-    "description": "エラトステネスの篩"
+    "description": "Sieve of Eratosthenes"
   },
   "Modular inverse": {
     "prefix": "mod_inverse_via_extended_Euclidean",
     "body": [
       "def extended_gcd(a: int, b: int) -> tuple[int, int, int]:",
-      "    \"\"\"gcd(a, b)とax + by = gcd(a, b)を満たすx, yを返す。",
+      "    \"\"\"Return gcd(a, b) and coefficients x and y satisfying ax + by = gcd(a, b).",
       "",
-      "    計算量はO(log(min(abs(a), abs(b))))。",
+      "    Time complexity is O(log(min(abs(a), abs(b)))).",
       "    \"\"\"",
       "    if b == 0:",
       "        gcd = abs(a)",
@@ -598,9 +598,9 @@
       "",
       "",
       "def mod_inverse(value: int, modulus: int) -> int:",
-      "    \"\"\"modulusを法とするvalueの乗法逆元を返す。",
+      "    \"\"\"Return the multiplicative inverse of value modulo modulus.",
       "",
-      "    逆元が存在しない場合はValueError。計算量はO(log(modulus))。",
+      "    Raise ValueError if the inverse does not exist. Time complexity is O(log(modulus)).",
       "    \"\"\"",
       "    if modulus <= 1:",
       "        raise ValueError(\"modulus must be greater than 1\")",
@@ -609,7 +609,7 @@
       "        raise ValueError(f\"inverse does not exist for {value} modulo {modulus}\")",
       "    return inverse % modulus"
     ],
-    "description": "拡張ユークリッドの互除法による乗法逆元"
+    "description": "Modular inverse via the extended Euclidean algorithm"
   },
   "Run-length encoding": {
     "prefix": "run_length_encode",
@@ -622,13 +622,13 @@
       "",
       "",
       "def run_length_encode(values: Iterable[T]) -> list[tuple[T, int]]:",
-      "    \"\"\"連続する同一要素を(要素, 個数)へ圧縮する。",
+      "    \"\"\"Compress each run of equal elements into an (element, count) pair.",
       "",
-      "    要素数をNとして計算量はO(N)。",
+      "    Time complexity is O(N) for N elements.",
       "    \"\"\"",
       "    return [(value, sum(1 for _ in group)) for value, group in groupby(values)]"
     ],
-    "description": "ランレングス圧縮"
+    "description": "Run-length encoding"
   },
   "Coordinate compression": {
     "prefix": "coordinate_compression",
@@ -637,14 +637,14 @@
       "",
       "",
       "def coordinate_compression(values: Sequence[int]) -> list[int]:",
-      "    \"\"\"valuesを0始まりの順位へ変換する。",
+      "    \"\"\"Convert values to zero-based ranks.",
       "",
-      "    要素数をNとして計算量はO(N log N)。",
+      "    Time complexity is O(N log N) for N elements.",
       "    \"\"\"",
       "    rank = {value: index for index, value in enumerate(sorted(set(values)))}",
       "    return [rank[value] for value in values]"
     ],
-    "description": "座標圧縮"
+    "description": "Coordinate compression"
   },
   "Keys from value": {
     "prefix": "get_keys_from_value",
@@ -657,12 +657,12 @@
       "",
       "",
       "def keys_from_value(mapping: Mapping[K, V], value: V) -> list[K]:",
-      "    \"\"\"valueと等しい値を持つキーを挿入順で返す。",
+      "    \"\"\"Return matching keys in insertion order for the given value.",
       "",
-      "    要素数をNとして計算量はO(N)。",
+      "    Time complexity is O(N) for N elements.",
       "    \"\"\"",
       "    return [key for key, candidate in mapping.items() if candidate == value]"
     ],
-    "description": "辞書の値からキーを取得"
+    "description": "Find dictionary keys by value"
   }
 }

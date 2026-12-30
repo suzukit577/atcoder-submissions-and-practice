@@ -1,4 +1,4 @@
-"""mylibのPythonファイルからVS Codeスニペットを生成する。"""
+"""Generate VS Code snippets from the Python files in mylib."""
 
 import argparse
 import ast
@@ -26,7 +26,7 @@ class Snippet(TypedDict):
 
 
 def source_without_module_docstring(path: Path) -> list[str]:
-    """モジュールdocstringを除いたソースコードを行単位で返す。"""
+    """Return source lines without the module docstring."""
     source = path.read_text(encoding="utf-8")
     tree = ast.parse(source)
     lines = source.splitlines()
@@ -42,7 +42,7 @@ def source_without_module_docstring(path: Path) -> list[str]:
 
 
 def load_snippets() -> dict[str, Snippet]:
-    """設定とmylibのソースコードからスニペットを構築する。"""
+    """Build snippets from the configuration and mylib source files."""
     with CONFIG_PATH.open("rb") as config_file:
         raw_config = tomllib.load(config_file)
 
@@ -59,7 +59,7 @@ def load_snippets() -> dict[str, Snippet]:
 
 
 def render_snippets() -> str:
-    """スニペットをJSONとして描画する。"""
+    """Render the snippets as JSON."""
     return json.dumps(load_snippets(), ensure_ascii=False, indent=2) + "\n"
 
 
@@ -69,7 +69,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="生成済みファイルが最新か確認し、差異があれば終了コード1を返す",
+        help="Check whether the generated file is current and exit with status 1 if it differs",
     )
     return parser.parse_args()
 

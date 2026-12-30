@@ -1,12 +1,12 @@
-"""深さ優先探索。"""
+"""Depth-first search."""
 
 from collections.abc import Sequence
 
 
 def dfs_order(graph: Sequence[Sequence[int]], start: int) -> list[int]:
-    """startから到達可能な頂点を深さ優先順で返す。
+    """Return the vertices reachable from start in depth-first order.
 
-    隣接リストに記載された順序を優先。計算量はO(V + E)。
+    Follow adjacency list order. Time complexity is O(V + E).
     """
     if not 0 <= start < len(graph):
         raise IndexError("start is out of range")

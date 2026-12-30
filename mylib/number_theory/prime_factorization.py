@@ -1,10 +1,10 @@
-"""素因数分解。"""
+"""Prime factorization."""
 
 
 def prime_factorization(value: int) -> list[tuple[int, int]]:
-    """正整数valueを(素因数, 指数)のリストへ分解する。
+    """Return the factorization of positive integer value as (prime, exponent) pairs.
 
-    valueが1の場合は空リスト。計算量はO(sqrt(value))。
+    Return an empty list for 1. Time complexity is O(sqrt(value)).
     """
     if value < 1:
         raise ValueError("value must be positive")

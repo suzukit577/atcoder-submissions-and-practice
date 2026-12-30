@@ -1,4 +1,4 @@
-"""行列の回転。"""
+"""Matrix rotation."""
 
 from collections.abc import Sequence
 from typing import TypeVar
@@ -7,9 +7,9 @@ T = TypeVar("T")
 
 
 def rotate_matrix_clockwise(matrix: Sequence[Sequence[T]]) -> list[list[T]]:
-    """長方形行列を時計回りに90度回転した新しい行列を返す。
+    """Return a new rectangular matrix rotated 90 degrees clockwise.
 
-    要素数をNとして計算量と空間計算量はO(N)。
+    Time and space complexity are O(N) for N elements.
     """
     if not matrix:
         return []

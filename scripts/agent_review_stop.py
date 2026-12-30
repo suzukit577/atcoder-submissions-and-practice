@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""応答終了前に、同じセッションへ一度だけ自己レビューを要求する"""
+"""Request one self-review in the same session before the response ends."""
 
 import json
 import sys
@@ -12,7 +12,7 @@ AtCoder の追加制約: AI Assistance Boundary と Contest Rules を最優先�
 
 
 def main():
-    """内容を保存せず、Stop の継続判断だけを返す"""
+    """Return only the Stop continuation decision without storing the input."""
     try:
         event = json.load(sys.stdin)
     except (ValueError, UnicodeError):
