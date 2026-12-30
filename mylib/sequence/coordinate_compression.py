@@ -1,12 +1,12 @@
-"""座標圧縮。"""
+"""Coordinate compression."""
 
 from collections.abc import Sequence
 
 
 def coordinate_compression(values: Sequence[int]) -> list[int]:
-    """valuesを0始まりの順位へ変換する。
+    """Convert values to zero-based ranks.
 
-    要素数をNとして計算量はO(N log N)。
+    Time complexity is O(N log N) for N elements.
     """
     rank = {value: index for index, value in enumerate(sorted(set(values)))}
     return [rank[value] for value in values]

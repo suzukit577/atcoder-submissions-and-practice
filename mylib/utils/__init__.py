@@ -1,1 +1,1 @@
-"""小さな汎用処理。"""
+"""General utilities."""

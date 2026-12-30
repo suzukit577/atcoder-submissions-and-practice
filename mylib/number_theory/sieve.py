@@ -1,10 +1,10 @@
-"""エラトステネスの篩。"""
+"""Sieve of Eratosthenes."""
 
 
 def sieve(upper: int) -> list[bool]:
-    """0以上upper以下について素数判定表を返す。
+    """Return a primality table for integers from 0 through upper.
 
-    計算量はO(upper log log upper)、空間計算量はO(upper)。
+    Time complexity is O(upper log log upper) and space complexity is O(upper).
     """
     if upper < 0:
         raise ValueError("upper must be non-negative")

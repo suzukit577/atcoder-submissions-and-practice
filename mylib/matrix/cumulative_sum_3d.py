@@ -1,4 +1,4 @@
-"""3次元累積和。"""
+"""Three-dimensional prefix sums."""
 
 from collections.abc import Sequence
 
@@ -6,9 +6,9 @@ from collections.abc import Sequence
 def build_cumulative_sum_3d(
     values: Sequence[Sequence[Sequence[int]]],
 ) -> list[list[list[int]]]:
-    """3次元配列の累積和を構築する。
+    """Build prefix sums for a three-dimensional array.
 
-    要素数をNとして計算量と空間計算量はO(N)。
+    Time and space complexity are O(N) for N elements.
     """
     x_size = len(values)
     y_size = len(values[0]) if x_size else 0
@@ -46,7 +46,7 @@ def query_cumulative_sum_3d(
     z1: int,
     z2: int,
 ) -> int:
-    """半開直方体[x1,x2)×[y1,y2)×[z1,z2)の総和を返す。"""
+    """Return the sum over the half-open box [x1,x2) × [y1,y2) × [z1,z2)."""
     x_size = len(cumulative) - 1
     y_size = len(cumulative[0]) - 1
     z_size = len(cumulative[0][0]) - 1

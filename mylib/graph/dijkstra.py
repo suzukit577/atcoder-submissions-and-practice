@@ -1,4 +1,4 @@
-"""ダイクストラ法。"""
+"""Dijkstra's algorithm."""
 
 from collections.abc import Sequence
 from heapq import heappop, heappush
@@ -9,9 +9,9 @@ def dijkstra(
     start: int,
     infinity: int = 10**30,
 ) -> list[int]:
-    """非負重み付きグラフでstartからの最短距離を返す。
+    """Return shortest distances from start in a graph with nonnegative weights.
 
-    到達不能な頂点の距離はinfinity。計算量はO((V + E) log V)。
+    Unreachable vertices have distance infinity. Time complexity is O((V + E) log V).
     """
     if not 0 <= start < len(graph):
         raise IndexError("start is out of range")

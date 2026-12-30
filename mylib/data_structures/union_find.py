@@ -2,9 +2,9 @@
 
 
 class UnionFind:
-    """素集合データ構造。
+    """Disjoint sets.
 
-    経路圧縮とunion by sizeにより、各操作の償却計算量はO(alpha(N))。
+    Path compression and union by size give O(alpha(N)) amortized time per operation.
     """
 
     def __init__(self, size: int) -> None:
@@ -16,7 +16,7 @@ class UnionFind:
         return len(self._parent_or_size)
 
     def leader(self, node: int) -> int:
-        """nodeが属する集合の代表元を返す。"""
+        """Return the representative of the set containing node."""
         self._validate(node)
         parent = self._parent_or_size[node]
         if parent < 0:
@@ -25,7 +25,7 @@ class UnionFind:
         return self._parent_or_size[node]
 
     def merge(self, left: int, right: int) -> int:
-        """leftとrightの集合を併合し、併合後の代表元を返す。"""
+        """Merge the sets containing left and right and return their new representative."""
         left_leader = self.leader(left)
         right_leader = self.leader(right)
         if left_leader == right_leader:
@@ -38,15 +38,15 @@ class UnionFind:
         return left_leader
 
     def same(self, left: int, right: int) -> bool:
-        """leftとrightが同じ集合に属するか返す。"""
+        """Return whether left and right belong to the same set."""
         return self.leader(left) == self.leader(right)
 
     def size(self, node: int) -> int:
-        """nodeが属する集合の要素数を返す。"""
+        """Return the size of the set containing node."""
         return -self._parent_or_size[self.leader(node)]
 
     def groups(self) -> list[list[int]]:
-        """すべての集合を代表元の昇順で返す。"""
+        """Return all sets in ascending order of their representatives."""
         result: dict[int, list[int]] = {}
         for node in range(len(self)):
             result.setdefault(self.leader(node), []).append(node)

@@ -1,1 +1,1 @@
-"""競技プログラミング用ライブラリ。"""
+"""Library for competitive programming."""

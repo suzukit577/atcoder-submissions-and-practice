@@ -6,13 +6,13 @@ __pycache__/
 *.py[cod]
 *.out
 
-# 仮想環境
+# Virtual environments
 .venv/
 
 # VSCode
 .vscode/
 
-# Agentのlocal-only設定
+# Local agent settings
 CLAUDE.local.md
 .claude/settings.local.json
 .agent-handoff.md
@@ -22,10 +22,10 @@ CLAUDE.local.md
 # Poetry
 poetry.toml
 
-# プロジェクト固有
+# Project files
 PAST/
 
-# ヒューリスティックの生成物
+# Generated heuristic contest files
 heuristic/**/in/
 heuristic/**/out/
 heuristic/**/logs/

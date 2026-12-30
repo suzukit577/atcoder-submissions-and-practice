@@ -1,4 +1,4 @@
-"""明示的な見出しで連結された複数解法を別ファイルへ分割する。"""
+"""Split solutions joined by explicit section headings into separate files."""
 
 import argparse
 import ast
@@ -21,7 +21,7 @@ SLUGS = {
 
 
 def normalize(lines: list[str]) -> str:
-    """前後の空行を除き、末尾改行を1つ付ける。"""
+    """Trim blank lines at both ends and add one trailing newline."""
     while lines and not lines[0].strip():
         lines.pop(0)
     while lines and not lines[-1].strip():
@@ -30,7 +30,7 @@ def normalize(lines: list[str]) -> str:
 
 
 def split_source(path: Path) -> list[tuple[Path, str]]:
-    """分割後の保存先とソースコードを返す。分割不要なら空リスト。"""
+    """Return output paths and source text, or an empty list if no split is needed."""
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     if any(THIRD_PARTY_SECTION_PATTERN.match(line) for line in lines):
         raise ValueError(f"third-party section header is not allowed: {path}")
@@ -78,7 +78,7 @@ def split_source(path: Path) -> list[tuple[Path, str]]:
 
 
 def collect_changes() -> list[tuple[Path, list[tuple[Path, str]]]]:
-    """分割対象と分割結果を収集し、保存先の衝突を検証する。"""
+    """Collect files to split and their outputs, checking for path conflicts."""
     changes: list[tuple[Path, list[tuple[Path, str]]]] = []
     destinations: set[Path] = set()
     for search_root in SEARCH_ROOTS:
@@ -96,11 +96,11 @@ def collect_changes() -> list[tuple[Path, list[tuple[Path, str]]]]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--apply", action="store_true", help="分割をファイルへ反映")
+    parser.add_argument("--apply", action="store_true", help="Write the split files")
     parser.add_argument(
         "--check",
         action="store_true",
-        help="分割対象が残っていれば終了コード1を返す",
+        help="Exit with status 1 if any files still need splitting",
     )
     return parser.parse_args()
 

@@ -1,4 +1,4 @@
-"""ランレングス圧縮。"""
+"""Run-length encoding."""
 
 from collections.abc import Iterable
 from itertools import groupby
@@ -8,8 +8,8 @@ T = TypeVar("T")
 
 
 def run_length_encode(values: Iterable[T]) -> list[tuple[T, int]]:
-    """連続する同一要素を(要素, 個数)へ圧縮する。
+    """Compress each run of equal elements into an (element, count) pair.
 
-    要素数をNとして計算量はO(N)。
+    Time complexity is O(N) for N elements.
     """
     return [(value, sum(1 for _ in group)) for value, group in groupby(values)]

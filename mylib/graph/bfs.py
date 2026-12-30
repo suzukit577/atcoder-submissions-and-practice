@@ -1,13 +1,13 @@
-"""幅優先探索。"""
+"""Breadth-first search."""
 
 from collections import deque
 from collections.abc import Sequence
 
 
 def bfs_distances(graph: Sequence[Sequence[int]], start: int) -> list[int]:
-    """無重みグラフでstartからの最短距離を返す。
+    """Return shortest distances from start in an unweighted graph.
 
-    到達不能な頂点の距離は-1。計算量はO(V + E)。
+    Unreachable vertices have distance -1. Time complexity is O(V + E).
     """
     if not 0 <= start < len(graph):
         raise IndexError("start is out of range")

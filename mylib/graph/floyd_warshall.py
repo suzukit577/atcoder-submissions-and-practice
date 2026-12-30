@@ -1,12 +1,12 @@
-"""Floyd-Warshall法。"""
+"""Floyd-Warshall algorithm."""
 
 from collections.abc import Sequence
 
 
 def floyd_warshall(distances: Sequence[Sequence[int]]) -> list[list[int]]:
-    """全頂点対の最短距離を新しい行列として返す。
+    """Return a new matrix of shortest distances between all pairs of vertices.
 
-    入力行列は変更しない。頂点数をVとして計算量はO(V^3)。
+    Leave the input matrix unchanged. Time complexity is O(V^3) for V vertices.
     """
     vertex_count = len(distances)
     if any(len(row) != vertex_count for row in distances):

@@ -1,4 +1,4 @@
-"""辞書の値からキーを取得する。"""
+"""Dictionary key lookup by value."""
 
 from collections.abc import Mapping
 from typing import TypeVar
@@ -8,8 +8,8 @@ V = TypeVar("V")
 
 
 def keys_from_value(mapping: Mapping[K, V], value: V) -> list[K]:
-    """valueと等しい値を持つキーを挿入順で返す。
+    """Return matching keys in insertion order for the given value.
 
-    要素数をNとして計算量はO(N)。
+    Time complexity is O(N) for N elements.
     """
     return [key for key, candidate in mapping.items() if candidate == value]

@@ -1,1 +1,1 @@
-"""行列と多次元配列。"""
+"""Matrices and multidimensional arrays."""
